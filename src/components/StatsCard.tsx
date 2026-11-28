@@ -1,51 +1,183 @@
-import { Column, Grid, Row, Heading, Text, Image, token } from "@hyper-elements/react";
+import {
+    Column,
+    Grid,
+    Heading,
+    Image,
+    Row,
+    Span,
+    Text,
+    token,
+} from "@hyper-elements/react";
 import type { Stats } from "../data.js";
 
+export const MONO =
+    "SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace";
+const BAR_CELLS = 32;
+
+function textBar(percentage: number) {
+    const filled =
+        percentage === 0
+            ? 0
+            : Math.max(1, Math.round((percentage / 100) * BAR_CELLS));
+    return {
+        filled: "█".repeat(filled),
+        empty: "░".repeat(BAR_CELLS - filled),
+    };
+}
+
 export function StatsCard({ stats }: { stats: Stats }) {
-    const statItems = [
+    const items = [
         { label: "Followers", value: stats.followers },
         { label: "Following", value: stats.following },
         { label: "Stars", value: stats.totalStars },
-        { label: "Repositories", value: stats.public_repo_count },
+        { label: "Repos", value: stats.public_repo_count },
         { label: "Forks", value: stats.fork_count },
     ];
-    const totalLangSize = stats.topLangs.reduce((total, [, size]) => total + size, 0);
+    const totalSize = stats.topLangs.reduce((sum, [, size]) => sum + size, 0);
+    const line = {
+        width: 1,
+        style: "solid" as const,
+        color: token("colors.border"),
+    };
 
     return (
-        <Column style={{
-            padding: 24,
-            gap: 8,
-            border: { width: 1, style: "solid", color: token("colors.border") },
-            borderRadius: 12,
-        }}>
-            <Row style={{ gap: 16, alignItems: "center" }}>
+        <Column
+            style={{
+                backgroundColor: token("colors.heat.off"),
+                border: line,
+                borderRadius: 12,
+                gap: 28,
+                padding: 28,
+                mobile: { gap: 22, padding: 20 },
+            }}
+        >
+            <Row stackOnMobile={false} style={{ alignItems: "center", gap: 18 }}>
                 <Image
                     src={{ src: `${stats.avatar_url}&s=200`, width: 200, height: 200 }}
-                    alt={stats.login}
-                    style={{ width: 80, borderRadius: 40 }}
+                    alt={stats.name ?? stats.login}
+                    style={{ width: 72, borderRadius: 36, flex: "none" }}
                 />
                 <Column style={{ gap: 4 }}>
-                    <Heading level={1}>{stats.name ?? stats.login}</Heading>
-                    <Text style={{ color: token("colors.muted") }}>@{stats.login}</Text>
-                    {stats.bio && <Text>{stats.bio}</Text>}
+                    <Heading
+                        level={1}
+                        style={{ fontSize: 24, lineHeight: 1.2, mobile: { fontSize: 20 } }}
+                    >
+                        {stats.name ?? stats.login}
+                    </Heading>
+                    <Text
+                        style={{
+                            color: token("colors.muted"),
+                            fontFamily: MONO,
+                            fontSize: 13,
+                        }}
+                    >
+                        @{stats.login}
+                    </Text>
+                    {stats.bio && (
+                        <Text
+                            style={{ fontSize: 14, lineHeight: 1.5, mobile: { fontSize: 13 } }}
+                        >
+                            {stats.bio}
+                        </Text>
+                    )}
                 </Column>
             </Row>
 
-            <Grid columns={3} style={{ gap: 12 }}>
-                {statItems.map(({ label, value }) => (
-                    <Column key={label} style={{ gap: 4 }}>
-                        <Text style={{ fontSize: 20, fontWeight: 700 }}>{value}</Text>
-                        <Text style={{ color: token("colors.muted") }}>{label}</Text>
+            <Row
+                stackOnMobile={false}
+                style={{ border: { top: line, bottom: line }, padding: [18, 0] }}
+            >
+                {items.map(({ label, value }, i) => (
+                    <Column
+                        key={label}
+                        style={{
+                            alignItems: "center",
+                            gap: 4,
+                            textAlign: "center",
+                            ...(i === 0 ? {} : { border: { left: line } }),
+                        }}
+                    >
+                        <Text
+                            style={{
+                                fontFamily: MONO,
+                                fontSize: 24,
+                                fontWeight: 700,
+                                lineHeight: 1.1,
+                                mobile: { fontSize: 18 },
+                            }}
+                        >
+                            {value.toLocaleString("en-US")}
+                        </Text>
+                        <Text
+                            style={{
+                                color: token("colors.muted"),
+                                fontSize: 12,
+                                mobile: { fontSize: 10 },
+                            }}
+                        >
+                            {label}
+                        </Text>
                     </Column>
                 ))}
-            </Grid>
+            </Row>
 
-            <Column style={{ padding: 24, gap: 4 }}>
-                {stats.topLangs.map(([lang, size]) => (
-                    <Text key={lang}>
-                        {lang} {totalLangSize === 0 ? 0 : Math.round((size / totalLangSize) * 100)}%
+            <Column style={{ gap: 14 }}>
+                <Text
+                    style={{
+                        color: token("colors.muted"),
+                        fontFamily: MONO,
+                        fontSize: 11,
+                        letterSpacing: 1.2,
+                        textTransform: "uppercase",
+                    }}
+                >
+                    Top languages
+                </Text>
+                {stats.topLangs.length === 0 ? (
+                    <Text style={{ color: token("colors.muted"), fontSize: 13 }}>
+                        No language data.
                     </Text>
-                ))}
+                ) : (
+                    <Grid columns={2} style={{ gap: 18 }}>
+                        {stats.topLangs.map(([lang, size]) => {
+                            const pct =
+                                totalSize === 0 ? 0 : Math.round((size / totalSize) * 100);
+                            const bar = textBar(pct);
+                            return (
+                                <Column key={lang} style={{ gap: 6 }}>
+                                    <Row
+                                        stackOnMobile={false}
+                                        style={{ alignItems: "center", gap: 8 }}
+                                    >
+                                        <Text style={{ flex: 1, fontSize: 14, fontWeight: 600 }}>
+                                            {lang}
+                                        </Text>
+                                        <Text
+                                            style={{
+                                                color: token("colors.muted"),
+                                                flex: "none",
+                                                fontFamily: MONO,
+                                                fontSize: 13,
+                                            }}
+                                        >
+                                            {pct}%
+                                        </Text>
+                                    </Row>
+                                    <Text
+                                        style={{ fontFamily: MONO, fontSize: 11, lineHeight: 1 }}
+                                    >
+                                        <Span style={{ color: token("colors.heat.mid") }}>
+                                            {bar.filled}
+                                        </Span>
+                                        <Span style={{ color: token("colors.border") }}>
+                                            {bar.empty}
+                                        </Span>
+                                    </Text>
+                                </Column>
+                            );
+                        })}
+                    </Grid>
+                )}
             </Column>
         </Column>
     );

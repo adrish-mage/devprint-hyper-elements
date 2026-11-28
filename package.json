@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "showcase": "tsx src/showcase.tsx",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -11,7 +12,8 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@hyper-elements/react": "^0.4.8",
+    "@hyper-elements/email-clients": "^0.5.3",
+    "@hyper-elements/react": "^0.5.2",
     "axios": "^1.21.1",
     "dotenv": "^18.0.10",
     "mongoose": "^9.12.2",
