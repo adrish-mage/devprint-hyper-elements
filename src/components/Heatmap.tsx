@@ -12,16 +12,24 @@ import type { Stats } from "../data.js";
 
 type Weeks = Stats["coloredWeeks"];
 
-const CELL = 11;
-const GAP = 3;
-const PAD = 14;
-
 // Page / Document / Canvas: Svg is allowed here, not in an Email.
-export function HeatmapSvg({ weeks, limit = 53 }: { weeks: Weeks; limit?: number }) {
+export function HeatmapSvg({
+  weeks,
+  limit = 53,
+  cell = 11,
+  gap = 3,
+  pad = 14,
+}: {
+  weeks: Weeks;
+  limit?: number;
+  cell?: number;
+  gap?: number;
+  pad?: number;
+}) {
   const cells = toCells(weeks, limit);
   const cols = Math.min(limit, weeks.length);
-  const width = PAD * 2 + cols * (CELL + GAP) - GAP;
-  const height = PAD * 2 + 7 * (CELL + GAP) - GAP;
+  const width = pad * 2 + cols * (cell + gap) - gap;
+  const height = pad * 2 + 7 * (cell + gap) - gap;
 
   return (
     <Svg
@@ -29,15 +37,19 @@ export function HeatmapSvg({ weeks, limit = 53 }: { weeks: Weeks; limit?: number
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       title="GitHub contributions"
-      style={{ backgroundColor: token("colors.background"), borderRadius: 8 }}
+      style={
+        pad === 0
+          ? undefined
+          : { backgroundColor: token("colors.background"), borderRadius: 8 }
+      }
     >
       {cells.map((c) => (
         <Rect
           key={c.date}
-          x={PAD + c.x * (CELL + GAP)}
-          y={PAD + c.y * (CELL + GAP)}
-          width={CELL}
-          height={CELL}
+          x={pad + c.x * (cell + gap)}
+          y={pad + c.y * (cell + gap)}
+          width={cell}
+          height={cell}
           rx={2}
           style={{ fill: heat[c.level] }}
         />
