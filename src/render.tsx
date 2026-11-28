@@ -45,7 +45,7 @@ const email = (
     >
         <Section style={{ padding: [28, 20, 16, 20] }}>{wordmark}</Section>
         <Section style={{ padding: [0, 20] }}>
-            <StatsCard stats={stats} />
+            <StatsCard stats={stats} variant="email" />
         </Section>
         <Section style={{ alignItems: "center", padding: [28, 20, 8, 20] }}>
             <Button

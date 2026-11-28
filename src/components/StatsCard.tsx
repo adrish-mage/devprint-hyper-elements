@@ -9,7 +9,7 @@ import {
     token,
 } from "@hyper-elements/react";
 import type { Stats } from "../data.js";
-
+import { HeatmapSvg, HeatmapTable } from "./Heatmap.js";
 export const MONO =
     "SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace";
 const BAR_CELLS = 32;
@@ -25,7 +25,13 @@ function textBar(percentage: number) {
     };
 }
 
-export function StatsCard({ stats }: { stats: Stats }) {
+export function StatsCard({
+    stats,
+    variant = "page",
+}: {
+    stats: Stats;
+    variant?: "email" | "page";
+}) {
     const items = [
         { label: "Followers", value: stats.followers },
         { label: "Following", value: stats.following },
@@ -34,6 +40,10 @@ export function StatsCard({ stats }: { stats: Stats }) {
         { label: "Forks", value: stats.fork_count },
     ];
     const totalSize = stats.topLangs.reduce((sum, [, size]) => sum + size, 0);
+    const shownWeeks = stats.coloredWeeks.slice(variant === "email" ? -20 : -53);
+    const contributions = shownWeeks
+        .flatMap((w) => w.days)
+        .reduce((sum, d) => sum + d.count, 0);
     const line = {
         width: 1,
         style: "solid" as const,
@@ -120,6 +130,26 @@ export function StatsCard({ stats }: { stats: Stats }) {
                     </Column>
                 ))}
             </Row>
+
+            <Column style={{ gap: 12 }}>
+                <Text
+                    style={{
+                        color: token("colors.muted"),
+                        fontFamily: MONO,
+                        fontSize: 11,
+                        letterSpacing: 1.2,
+                        textTransform: "uppercase",
+                    }}
+                >
+                    {contributions.toLocaleString("en-US")} contributions · last{" "}
+                    {shownWeeks.length} weeks
+                </Text>
+                {variant === "email" ? (
+                    <HeatmapTable weeks={stats.coloredWeeks} limit={20} />
+                ) : (
+                    <HeatmapSvg weeks={stats.coloredWeeks} limit={53} />
+                )}
+            </Column>
 
             <Column style={{ gap: 14 }}>
                 <Text
