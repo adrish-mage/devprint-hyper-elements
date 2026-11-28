@@ -1,6 +1,6 @@
 # DevPrint Elements
 
-DevPrint Elements turns a GitHub profile into a shareable stats card: the same [Hyper Elements](https://github.com/hyper-elements/hyper-elements) component tree renders as an email and a web page (PDF in progress and PNG card done).
+DevPrint Elements turns a GitHub profile into a shareable stats card: [Hyper Elements](https://github.com/hyper-elements/hyper-elements) renders the profile as an email, web page, PDF, and PNG card.
 
 ![Web page](docs/page.png)
 
@@ -17,6 +17,7 @@ DevPrint Elements turns a GitHub profile into a shareable stats card: the same [
 |---|---|
 | Email | ![Email](docs/email.png) |
 | PNG card | ![Card](docs/card.png) |
+| PDF | [Download the profile PDF](docs/profile.pdf) |
 
 ## Run it
 
@@ -24,11 +25,12 @@ DevPrint Elements turns a GitHub profile into a shareable stats card: the same [
 npm install
 npm run render
 npm run card
+npm run pdf
 ```
 
-This reads the committed sample data in `fixtures/stats.json` and writes `out/email.html`, `out/page.html`, and `out/card.png`. No token needed.
+These commands read the committed sample data in `fixtures/stats.json` and write `out/email.html`, `out/page.html`, `out/card.png`, and `out/profile.pdf`. No GitHub token is needed.
 
-`npm run card` fetches the avatar from the network, then writes `out/card.png`.
+`npm run card` and `npm run pdf` fetch the avatar from the network before rendering their image outputs.
 
 To use live data for any GitHub user, create a `.env` file in the project root containing `GITHUB_TOKEN=your_token`, then run:
 
@@ -44,5 +46,6 @@ npm run render
 - `src/components/`: `StatsCard`, `Heatmap`
 - `src/theme.ts`: the shared theme
 - `src/render.tsx`: renders and validates each output
+- `src/card.tsx` and `src/pdf.tsx`: render the PNG card and PDF
 
 #HyperElementsTemplate
