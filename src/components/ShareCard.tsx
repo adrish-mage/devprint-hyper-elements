@@ -16,7 +16,13 @@ export function ShareCard({ stats }: { stats: Stats }) {
         { label: "Stars", value: stats.totalStars },
         { label: "Repos", value: stats.public_repo_count },
         { label: "Followers", value: stats.followers },
+        { label: "Following", value: stats.following },
+        { label: "Forks", value: stats.fork_count },
     ];
+    const shownWeeks = stats.coloredWeeks.slice(-44);
+    const contributions = shownWeeks
+        .flatMap((week) => week.days)
+        .reduce((sum, day) => sum + day.count, 0);
 
     return (
         <Canvas
@@ -24,8 +30,8 @@ export function ShareCard({ stats }: { stats: Stats }) {
             height={630}
             theme={theme}
             style={{
-                padding: 64,
-                gap: 36,
+                padding: 48,
+                gap: 24,
                 fontFamily: "Inter",
                 justifyContent: "center",
             }}
@@ -51,7 +57,7 @@ export function ShareCard({ stats }: { stats: Stats }) {
                         level={1}
                         style={{
                             color: token("colors.foreground"),
-                            fontSize: 56,
+                            fontSize: 50,
                             fontWeight: 700,
                             lineHeight: 1,
                         }}
@@ -61,7 +67,7 @@ export function ShareCard({ stats }: { stats: Stats }) {
                     <Text
                         style={{
                             color: token("colors.muted"),
-                            fontSize: 28,
+                            fontSize: 24,
                             fontWeight: 400,
                         }}
                     >
@@ -71,7 +77,7 @@ export function ShareCard({ stats }: { stats: Stats }) {
                         <Text
                             style={{
                                 color: token("colors.foreground"),
-                                fontSize: 20,
+                                fontSize: 17,
                                 fontWeight: 400,
                                 lineHeight: 1.4,
                             }}
@@ -84,17 +90,17 @@ export function ShareCard({ stats }: { stats: Stats }) {
 
             <Row
                 stackOnMobile={false}
-                style={{ justifyContent: "start", gap: 96 }}
+                style={{ alignItems: "center", justifyContent: "space-between" }}
             >
                 {statsItems.map(({ label, value }) => (
                     <Column
                         key={label}
-                        style={{ alignItems: "center", gap: 4, flex: "none" }}
+                        style={{ alignItems: "center", gap: 4, flex: 1 }}
                     >
                         <Text
                             style={{
                                 color: token("colors.foreground"),
-                                fontSize: 64,
+                                fontSize: 38,
                                 fontWeight: 700,
                                 lineHeight: 1,
                             }}
@@ -104,7 +110,7 @@ export function ShareCard({ stats }: { stats: Stats }) {
                         <Text
                             style={{
                                 color: token("colors.muted"),
-                                fontSize: 20,
+                                fontSize: 15,
                                 fontWeight: 400,
                             }}
                         >
@@ -114,13 +120,54 @@ export function ShareCard({ stats }: { stats: Stats }) {
                 ))}
             </Row>
 
-            <HeatmapSvg
-                weeks={stats.coloredWeeks}
-                limit={44}
-                cell={20}
-                gap={4}
-                pad={0}
-            />
+            <Row
+                stackOnMobile={false}
+                style={{ alignItems: "center", gap: 24, justifyContent: "space-between" }}
+            >
+                <Column style={{ gap: 8 }}>
+                    <Text
+                        style={{
+                            color: token("colors.muted"),
+                            fontSize: 14,
+                            fontWeight: 400,
+                        }}
+                    >
+                        {contributions.toLocaleString("en-US")} contributions · last{" "}
+                        {shownWeeks.length} weeks
+                    </Text>
+                    <HeatmapSvg
+                        weeks={stats.coloredWeeks}
+                        limit={44}
+                        cell={17}
+                        gap={3}
+                        pad={0}
+                    />
+                </Column>
+
+                <Column style={{ gap: 10, width: 185 }}>
+                    <Text
+                        style={{
+                            color: token("colors.foreground"),
+                            fontSize: 16,
+                            fontWeight: 700,
+                        }}
+                    >
+                        Top languages
+                    </Text>
+                    {stats.topLangs.map(([language]) => (
+                        <Text
+                            key={language}
+                            style={{
+                                color: token("colors.muted"),
+                                fontSize: 15,
+                                fontWeight: 400,
+                            }}
+                        >
+                            {language}
+                        </Text>
+                    ))}
+                </Column>
+            </Row>
         </Canvas>
     );
 }

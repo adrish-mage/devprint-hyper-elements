@@ -30,6 +30,13 @@ const shownWeeks = stats.coloredWeeks.slice(-44);
 const contributions = shownWeeks
     .flatMap((week) => week.days)
     .reduce((sum, day) => sum + day.count, 0);
+const statsItems = [
+    { label: "Stars", value: stats.totalStars },
+    { label: "Repos", value: stats.public_repo_count },
+    { label: "Followers", value: stats.followers },
+    { label: "Following", value: stats.following },
+    { label: "Forks", value: stats.fork_count },
+];
 
 const pdf = (
     <Document
@@ -47,116 +54,153 @@ const pdf = (
         >
             <Column
                 style={{
-                    height: 547,
+                    height: 746,
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 28,
+                    gap: 30,
                 }}
             >
-            <Row
-                stackOnMobile={false}
-                style={{ alignItems: "center", gap: 24, justifyContent: "center" }}
-            >
-                <Image
-                    src={{
-                        src: avatarSrc,
-                        width: 200,
-                        height: 200,
-                    }}
-                    alt={stats.name ?? stats.login}
+                <Row
+                    stackOnMobile={false}
                     style={{
-                        width: 120,
-                        height: 120,
-                        borderRadius: 60,
-                        flex: "none",
+                        alignItems: "center",
+                        gap: 20,
+                        justifyContent: "center",
+                        width: 792,
                     }}
-                />
+                >
+                    <Image
+                        src={{
+                            src: avatarSrc,
+                            width: 200,
+                            height: 200,
+                        }}
+                        alt={stats.name ?? stats.login}
+                        style={{
+                            width: 120,
+                            height: 120,
+                            borderRadius: 60,
+                            flex: "none",
+                        }}
+                    />
 
-                <Column style={{ gap: 6 }}>
-                    <Heading
-                        level={1}
-                        style={{
-                            color: token("colors.foreground"),
-                            fontSize: 52,
-                            fontWeight: 700,
-                        }}
-                    >
-                        {stats.name ?? stats.login}
-                    </Heading>
-                    <Text
-                        style={{
-                            color: token("colors.muted"),
-                            fontSize: 24,
-                        }}
-                    >
-                        @{stats.login}
-                    </Text>
-                    {stats.bio && (
-                        <Text
+                    <Column style={{ gap: 5 }}>
+                        <Heading
+                            level={1}
                             style={{
                                 color: token("colors.foreground"),
-                                fontSize: 18,
-                            }}
-                        >
-                            {stats.bio}
-                        </Text>
-                    )}
-                </Column>
-            </Row>
-
-            <Row
-                stackOnMobile={false}
-                style={{ justifyContent: "center", gap: 96 }}
-            >
-                {[
-                    ["Stars", stats.totalStars],
-                    ["Repos", stats.public_repo_count],
-                    ["Followers", stats.followers],
-                ].map(([label, value]) => (
-                    <Column
-                        key={String(label)}
-                        style={{ alignItems: "center", gap: 4, flex: "none" }}
-                    >
-                        <Text
-                            style={{
-                                color: token("colors.foreground"),
-                                fontSize: 56,
+                                fontSize: 42,
                                 fontWeight: 700,
                             }}
                         >
-                            {Number(value).toLocaleString("en-US")}
-                        </Text>
+                            {stats.name ?? stats.login}
+                        </Heading>
                         <Text
                             style={{
                                 color: token("colors.muted"),
-                                fontSize: 16,
+                                fontSize: 20,
                             }}
                         >
-                            {String(label)}
+                            @{stats.login}
                         </Text>
+                        {stats.bio && (
+                            <Text
+                                style={{
+                                    color: token("colors.foreground"),
+                                    fontSize: 15,
+                                }}
+                            >
+                                {stats.bio}
+                            </Text>
+                        )}
                     </Column>
-                ))}
-            </Row>
+                </Row>
 
-            <Column style={{ gap: 10 }}>
-                <Text
+                <Row
+                    stackOnMobile={false}
                     style={{
-                        color: token("colors.muted"),
-                        fontSize: 14,
-                        fontWeight: 400,
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        width: 792,
                     }}
                 >
-                    {contributions.toLocaleString("en-US")} contributions · last{" "}
-                    {shownWeeks.length} weeks
-                </Text>
-                <HeatmapSvg
-                    weeks={stats.coloredWeeks}
-                    limit={44}
-                    cell={15}
-                    gap={3}
-                    pad={0}
-                />
-            </Column>
+                    {statsItems.map(({ label, value }) => (
+                        <Column
+                            key={label}
+                            style={{ alignItems: "center", gap: 3, flex: 1 }}
+                        >
+                            <Text
+                                style={{
+                                    color: token("colors.foreground"),
+                                    fontSize: 40,
+                                    fontWeight: 700,
+                                }}
+                            >
+                                {value.toLocaleString("en-US")}
+                            </Text>
+                            <Text
+                                style={{
+                                    color: token("colors.muted"),
+                                    fontSize: 13,
+                                }}
+                            >
+                                {label}
+                            </Text>
+                        </Column>
+                    ))}
+                </Row>
+
+                <Row
+                    stackOnMobile={false}
+                    style={{
+                        alignItems: "center",
+                        gap: 14,
+                        justifyContent: "space-between",
+                        width: 792,
+                    }}
+                >
+                    <Column style={{ gap: 8 }}>
+                        <Text
+                            style={{
+                                color: token("colors.muted"),
+                                fontSize: 12,
+                            }}
+                        >
+                            {contributions.toLocaleString("en-US")} contributions · last{" "}
+                            {shownWeeks.length} weeks
+                        </Text>
+                        <HeatmapSvg
+                            weeks={stats.coloredWeeks}
+                            limit={44}
+                            cell={13}
+                            gap={2}
+                            pad={0}
+                        />
+                    </Column>
+
+                    <Column style={{ gap: 8, width: 120 }}>
+                        <Text
+                            style={{
+                                color: token("colors.foreground"),
+                                fontSize: 14,
+                                fontWeight: 700,
+                            }}
+                        >
+                            Top languages
+                        </Text>
+                        {stats.topLangs.map(([language]) => (
+                            <Text
+                                key={language}
+                                style={{
+                                    color: token("colors.muted"),
+                                    fontSize: 13,
+                                }}
+                            >
+                                {language}
+                            </Text>
+                        ))}
+                    </Column>
+                </Row>
             </Column>
         </Document.Page>
     </Document>

@@ -13,6 +13,8 @@ DevPrint Elements turns a GitHub profile into a shareable stats card: [Hyper Ele
 
 ## Outputs
 
+The shareable cards include Stars, Repos, Followers, Following, Forks, top languages, and a 44-week contribution heatmap.
+
 | Output | Screenshot |
 |---|---|
 | Email | ![Email](docs/email.png) |

@@ -37,11 +37,9 @@ export function HeatmapSvg({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       title="GitHub contributions"
-      style={
-        pad === 0
-          ? undefined
-          : { backgroundColor: token("colors.background"), borderRadius: 8 }
-      }
+      {...(pad === 0
+        ? {}
+        : { style: { backgroundColor: token("colors.background"), borderRadius: 8 } })}
     >
       {cells.map((c) => (
         <Rect
