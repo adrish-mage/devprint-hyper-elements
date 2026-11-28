@@ -1,6 +1,6 @@
 # DevPrint Elements
 
-DevPrint Elements turns a GitHub profile into a shareable stats card: the same [Hyper Elements](https://github.com/hyper-elements/hyper-elements) component tree renders as an email and a web page (PDF and PNG card in progress).
+DevPrint Elements turns a GitHub profile into a shareable stats card: the same [Hyper Elements](https://github.com/hyper-elements/hyper-elements) component tree renders as an email and a web page (PDF in progress and PNG card done).
 
 ![Web page](docs/page.png)
 
@@ -16,15 +16,19 @@ DevPrint Elements turns a GitHub profile into a shareable stats card: the same [
 | Output | Screenshot |
 |---|---|
 | Email | ![Email](docs/email.png) |
+| PNG card | ![Card](docs/card.png) |
 
 ## Run it
 
 ```bash
 npm install
 npm run render
+npm run card
 ```
 
-This reads the committed sample data in `fixtures/stats.json` and writes `out/email.html` and `out/page.html`. No token needed.
+This reads the committed sample data in `fixtures/stats.json` and writes `out/email.html`, `out/page.html`, and `out/card.png`. No token needed.
+
+`npm run card` fetches the avatar from the network, then writes `out/card.png`.
 
 To use live data for any GitHub user, create a `.env` file in the project root containing `GITHUB_TOKEN=your_token`, then run:
 
